@@ -374,7 +374,6 @@ function App() {
   const isSharedRoute = window.location.pathname.startsWith('/share/')
   const shareId = window.location.pathname.match(/^\/share\/([^/]+)\/?$/)?.[1] || ''
   const [input, setInput] = useState('')
-  const [checkedText, setCheckedText] = useState('')
   const [data, setData] = useState(null)
   const [filter, setFilter] = useState('all')
   const [search, setSearch] = useState('')
@@ -469,7 +468,7 @@ function App() {
       const response = await fetch(`${API_URL}/api/check`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: checkedText }),
+        body: JSON.stringify({ text: input }),
       })
       const responseBody = await response.json()
 
@@ -479,7 +478,6 @@ function App() {
       }
 
       setData(responseBody)
-      setCheckedText(input)
       setFilter('all')
       setSearch('')
       setPage(1)
@@ -554,7 +552,6 @@ function App() {
 
   function clearAll() {
     setInput('')
-    setCheckedText('')
     setData(null)
     setFilter('all')
     setSearch('')
