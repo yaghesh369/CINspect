@@ -2,69 +2,132 @@
 
 ### You
 
-You are my pair programmer. We are building CINspect, a CIN and LLPIN checker for CAs, lawyers and business owners. Treat it as going live on filesure.in tomorrow.
-
-## How to work
-
-- Build in the phases below. After each phase, list what changed and how I should test it, then STOP and wait for my reply.
-- First, save the Stack, Rules and UI sections of this message to `.github/copilot-instructions.md`, replacing anything there.
-- Ask when a rule is missing. Never invent company codes or state codes.
-- Check current official docs for Tailwind, Vercel, Render and Neon setup.
-
-## Stack
-
-- `frontend/`: React, Vite, JavaScript (no TypeScript), Tailwind CSS via its Vite plugin. No UI component library.
-- `backend/`: Django, Django REST Framework, Gunicorn, Neon Postgres (pooled connection string).
-- Frontend on Vercel, backend on Render free tier. Use `VITE_API_URL`, CORS limited to the Vercel domain, and `ALLOWED_HOSTS`.
-- No LLM API. Secrets only in environment variables.
-
-## Rules
-
-- All format logic lives in `backend/decoder/` as pure Python. React only displays results.
-- CIN (21 characters): L or U (listed/unlisted), 5-digit industry code, 2-letter state/RoC code, 4-digit year, 3-letter company type, 6-digit registration number.
-- LLPIN: `AAA-1234`. No state, year or listing status is encoded. Say so.
-- Types: PLC public, PTC private, OPC one-person, GOI union government, SGC state government, NPL not-for-profit (Section 8), FTC subsidiary of a foreign company, FLC public financial lease, ULL public unlimited, ULT private unlimited, GAP general association public, GAT general association private. Do not guess public/private for GOI, SGC or NPL.
-- State/RoC codes, to be verified by me: AN AP AR AS BR CH CT DL DN DD GA GJ HP HR JH JK KA KL LH MH ML MN MP MZ NL OD OR PB PY RJ SK TG TS TN TR UP UR UT WB PN TZ, and the 2026 codes DC MR ME UW WR.
-- Year: 1850 to the current year in Asia/Kolkata.
-- L with PTC or OPC is a warning, not an error.
-- Valid means the format is correct, not that the company exists. Show this on screen.
-- Return every error per line with a stable code and character positions. Trim and uppercase, flag other tidying, never silently fix O/0 or I/1.
-- Detect duplicates and a GSTIN or PAN pasted by mistake. Limit 5,000 lines, never cut silently.
-- `POST /api/check` must not use the database. Do not log or store pasted numbers unless the user clicks Share. Shared reports expire in 30 days.
-
-## UI
-
-Feel: a precise registry tool. Calm, fast, readable. The one memorable element is the CIN anatomy.
-
-Tokens (define in the Tailwind theme):
-
-- page #F6F7F9, surface #FFFFFF, ink #14213D, muted #5B6478, line #D9DDE5, accent #1F4FD8
-- valid #0F7B4F, warning #9A5B00, invalid #B42318
-- IBM Plex Sans for text, IBM Plex Mono for identifiers only
-
-Layout, one page, left aligned, max width about 1100px:
-
-1. Header: "CIN & LLPIN Checker" and one plain sentence.
-2. Anatomy: a sample CIN split into six colour-tinted segments, each labelled in plain words. On a phone the labels become a list below.
-3. Large input with line count, "Check numbers" button, "Try an example", "Clear". Ctrl/Cmd+Enter checks.
-4. Summary as filter buttons: All, Valid, Invalid, Warnings, with counts.
-5. Results: table from `md` upwards, stacked cards below. Status first. Expanding a row shows the same segmented anatomy, with wrong characters highlighted and the reason beside it.
-6. Toolbar: search, Copy, Download CSV (escape formula injection), Share. 50 rows per page.
-
-States to design: empty, checking, "Waking the server" after 3 seconds, network error with Retry (keep the input), no filter matches, very long list, very long single line (wrap or truncate, never break the layout).
-
-Quality bar: no sideways scrolling at 360px, 44px touch targets, visible focus, labelled controls, status shown by icon + word + colour, motion only when a row expands and respecting reduced motion. No gradients, no emoji, no all-caps labels, no grid of identical cards.
-
-## Phases
-
-1. `docs/FORMAT.md` with a state code table (code, state, example CIN, source, verified). Leave the last three blank for me.
-2. Failing decoder tests, then the decoder.
-3. Empty Django and React apps with `GET /api/health` (no database), deployed to Render and Vercel.
-4. `POST /api/check` with tests.
-5. The UI above, using the frontend with real API data.
-6. CSV export, share reports, feedback.
-7. Review as a strict senior reviewer: list bugs, security, accessibility and mobile problems before changing anything. Then write the README.
-
+You are my pair programmer. We are building CINspect, a CIN and LLPIN checker for CAs, lawyers and business owners. Treat it as going live on filesure.in tomorrow.
+
+
+
+## How to work
+
+
+
+- Build in the phases below. After each phase, list what changed and how I should test it, then STOP and wait for my reply.
+
+- First, save the Stack, Rules and UI sections of this message to `.github/copilot-instructions.md`, replacing anything there.
+
+- Ask when a rule is missing. Never invent company codes or state codes.
+
+- Check current official docs for Tailwind, Vercel, Render and Neon setup.
+
+
+
+## Stack
+
+
+
+- `frontend/`: React, Vite, JavaScript (no TypeScript), Tailwind CSS via its Vite plugin. No UI component library.
+
+- `backend/`: Django, Django REST Framework, Gunicorn, Neon Postgres (pooled connection string).
+
+- Frontend on Vercel, backend on Render free tier. Use `VITE_API_URL`, CORS limited to the Vercel domain, and `ALLOWED_HOSTS`.
+
+- No LLM API. Secrets only in environment variables.
+
+
+
+## Rules
+
+
+
+- All format logic lives in `backend/decoder/` as pure Python. React only displays results.
+
+- CIN (21 characters): L or U (listed/unlisted), 5-digit industry code, 2-letter state/RoC code, 4-digit year, 3-letter company type, 6-digit registration number.
+
+- LLPIN: `AAA-1234`. No state, year or listing status is encoded. Say so.
+
+- Types: PLC public, PTC private, OPC one-person, GOI union government, SGC state government, NPL not-for-profit (Section 8), FTC subsidiary of a foreign company, FLC public financial lease, ULL public unlimited, ULT private unlimited, GAP general association public, GAT general association private. Do not guess public/private for GOI, SGC or NPL.
+
+- State/RoC codes, to be verified by me: AN AP AR AS BR CH CT DL DN DD GA GJ HP HR JH JK KA KL LH MH ML MN MP MZ NL OD OR PB PY RJ SK TG TS TN TR UP UR UT WB PN TZ, and the 2026 codes DC MR ME UW WR.
+
+- Year: 1850 to the current year in Asia/Kolkata.
+
+- L with PTC or OPC is a warning, not an error.
+
+- Valid means the format is correct, not that the company exists. Show this on screen.
+
+- Return every error per line with a stable code and character positions. Trim and uppercase, flag other tidying, never silently fix O/0 or I/1.
+
+- Detect duplicates and a GSTIN or PAN pasted by mistake. Limit 5,000 lines, never cut silently.
+
+- `POST /api/check` must not use the database. Do not log or store pasted numbers unless the user clicks Share. Shared reports expire in 30 days.
+
+
+
+## UI
+
+
+
+Feel: a precise registry tool. Calm, fast, readable. The one memorable element is the CIN anatomy.
+
+
+
+Tokens (define in the Tailwind theme):
+
+
+
+- page #F6F7F9, surface #FFFFFF, ink #14213D, muted #5B6478, line #D9DDE5, accent #1F4FD8
+
+- valid #0F7B4F, warning #9A5B00, invalid #B42318
+
+- IBM Plex Sans for text, IBM Plex Mono for identifiers only
+
+
+
+Layout, one page, left aligned, max width about 1100px:
+
+
+
+1. Header: "CIN & LLPIN Checker" and one plain sentence.
+
+2. Anatomy: a sample CIN split into six colour-tinted segments, each labelled in plain words. On a phone the labels become a list below.
+
+3. Large input with line count, "Check numbers" button, "Try an example", "Clear". Ctrl/Cmd+Enter checks.
+
+4. Summary as filter buttons: All, Valid, Invalid, Warnings, with counts.
+
+5. Results: table from `md` upwards, stacked cards below. Status first. Expanding a row shows the same segmented anatomy, with wrong characters highlighted and the reason beside it.
+
+6. Toolbar: search, Copy, Download CSV (escape formula injection), Share. 50 rows per page.
+
+
+
+States to design: empty, checking, "Waking the server" after 3 seconds, network error with Retry (keep the input), no filter matches, very long list, very long single line (wrap or truncate, never break the layout).
+
+
+
+Quality bar: no sideways scrolling at 360px, 44px touch targets, visible focus, labelled controls, status shown by icon + word + colour, motion only when a row expands and respecting reduced motion. No gradients, no emoji, no all-caps labels, no grid of identical cards.
+
+
+
+## Phases
+
+
+
+1. `docs/FORMAT.md` with a state code table (code, state, example CIN, source, verified). Leave the last three blank for me.
+
+2. Failing decoder tests, then the decoder.
+
+3. Empty Django and React apps with `GET /api/health` (no database), deployed to Render and Vercel.
+
+4. `POST /api/check` with tests.
+
+5. The UI above, using the frontend with real API data.
+
+6. CSV export, share reports, feedback.
+
+7. Review as a strict senior reviewer: list bugs, security, accessibility and mobile problems before changing anything. Then write the README.
+
+
+
 Start with the instructions file and phase 1 only.
 
 ### Copilot
@@ -323,9 +386,7 @@ If the workflow doesn’t appear in Actions, make sure the file is pushed to the
 
 ### You
 
-postgresql://neondb_owner:npg_nEjQmYJa69DK@ep-curly-frog-bovpfdym-pooler.c-11.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-
-should i add these?
+should i add these connection string pool on?
 
 ### Copilot
 
@@ -347,8 +408,8 @@ The GitHub secret and Render variable can have the same name but are set separat
 ## Turn 14
 
 ### You
+pool off now
 
-postgresql://neondb_owner:npg_nEjQmYJa69DK@ep-curly-frog-bovpfdym.c-11.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
 is this for github
 
 ### Copilot
@@ -410,7 +471,8 @@ If you already created the Render service, just update its `DATABASE_URL` to the
 
 ### You
 
-https://cinspect-api.onrender.com/api/health
+https://cinspect-api.onrender.com/api/health
+
 deployed but showing error ? check
 
 ### Copilot
@@ -423,7 +485,8 @@ If it keeps failing, check **Render → your service → Logs** and share the re
 
 ### You
 
-https://cinspect-api.onrender.com/api/health
+https://cinspect-api.onrender.com/api/health
+
 shows error 500
 
 ### Copilot
@@ -484,7 +547,8 @@ The detailed checklist is in [DEPLOYMENT.md](C:/Users/hp/Desktop/CINspect/docs/D
 
 ### You
 
-https://frontend-mu-fawn-25.vercel.app
+https://frontend-mu-fawn-25.vercel.app
+
 done deployd on vercel 
 
 ### Copilot
@@ -527,9 +591,12 @@ You can next test **Share** using only a synthetic sample; creating a link store
 
 ### You
 
-No issues in showing is not in online it broke and shows 
-no
-issu
+No issues in showing is not in online it broke and shows 
+
+no
+
+issu
+
 es
 
 ### Copilot
@@ -598,13 +665,20 @@ The app is live on the Vercel URL, and the sample check and responsive layout pa
 
 ### You
 
-## What to send
-
-1. **Live link to the page.** It must open for anyone, without signing in.
-2. **Code repository.** A public GitHub link, with all your code pushed.
-3. **Your full AI chats.** Every conversation you had with AI for this task, unedited. We read them to see how you prompt. For Claude.ai or ChatGPT, share links to the chats, **and also save each chat as a Markdown file (.md)** in a folder named **ai-chats** in your repository. Use a chat-export browser extension: it saves the whole chat as Markdown in one click. We need Markdown, not PDF or screenshots. Open the file and check it shows your own messages in full. Don’t ask the AI to write out the chat for you: that is a rewrite, not the chat. We can’t always open share links, and a chat we can’t read counts as not sent. For Claude Code, Cursor or another editor, export the chat history into that same folder.
-4. **A video where you show us your project,** as you would in a live interview. About 5 minutes, 10 at most. How to make it is just below.
-
+## What to send
+
+
+
+1. **Live link to the page.** It must open for anyone, without signing in.
+
+2. **Code repository.** A public GitHub link, with all your code pushed.
+
+3. **Your full AI chats.** Every conversation you had with AI for this task, unedited. We read them to see how you prompt. For Claude.ai or ChatGPT, share links to the chats, **and also save each chat as a Markdown file (.md)** in a folder named **ai-chats** in your repository. Use a chat-export browser extension: it saves the whole chat as Markdown in one click. We need Markdown, not PDF or screenshots. Open the file and check it shows your own messages in full. Don’t ask the AI to write out the chat for you: that is a rewrite, not the chat. We can’t always open share links, and a chat we can’t read counts as not sent. For Claude Code, Cursor or another editor, export the chat history into that same folder.
+
+4. **A video where you show us your project,** as you would in a live interview. About 5 minutes, 10 at most. How to make it is just below.
+
+
+
 what to do for this
 
 ### Copilot
