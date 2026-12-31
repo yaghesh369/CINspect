@@ -2,6 +2,10 @@
 
 CINspect checks CIN and LLPIN identifier formats. A valid format does not confirm that a company or LLP exists. See [the format reference](docs/FORMAT.md) and [deployment guide](docs/DEPLOYMENT.md).
 
+## Use CINspect
+
+Open the live site at [frontend-mu-fawn-25.vercel.app](https://frontend-mu-fawn-25.vercel.app/).
+
 ## Local development
 
 1. For local Neon-backed development, copy `.env.example` to `.env` and use a **development** database/branch, not production. Use its pooled URL for the local app. Without `.env`, Django uses local SQLite in debug mode.
