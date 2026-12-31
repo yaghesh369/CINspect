@@ -945,11 +945,11 @@ summary:focus-visible {
   }
 
   .result-cards .result-summary {
-    grid-template-columns: minmax(0, 1fr) 26px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 26px;
     grid-template-areas:
-      "status mark"
-      "identifier identifier"
-      "kind issues";
+      "status . mark"
+      "identifier identifier identifier"
+      "kind issues issues";
     gap: 9px 8px;
     padding: 12px;
   }
